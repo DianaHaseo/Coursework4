@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Сообщения</h1>
+    <a href="{% url 'mailing:message_create' %}" class="btn btn-primary">
+        Создать сообщение
+    </a>
+</div>
+
+{% if messages %}
+    <div class="row g-3">
+        {% for message in messages %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ message.subject }}</h5>
+                        <p class="card-text">
+                            {{ message.body|truncatechars:180 }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{% url 'mailing:message_update' message.pk %}"
+                           class="btn btn-sm btn-outline-primary">
+                            Изменить
+                        </a>
+                        <a href="{% url 'mailing:message_delete' message.pk %}"
+                           class="btn btn-sm btn-outline-danger">
+                            Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Сообщений пока нет. Создай первое сообщение.
+    </div>
+{% endif %}
+{% endblock %}

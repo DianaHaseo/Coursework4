@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h1 class="mb-3">Сервис управления рассылками</h1>
+        <p class="lead text-muted">
+            Управляйте получателями, сообщениями и рассылками
+            в одном месте.
+        </p>
+    </div>
+
+    <h2 class="mb-4">Статистика сервиса</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Всего рассылок
+                    </h5>
+                    <p class="display-4 fw-bold">
+                        {{ total_mailings }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Активные рассылки
+                    </h5>
+                    <p class="display-4 fw-bold text-success">
+                        {{ active_mailings }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Уникальные получатели
+                    </h5>
+                    <p class="display-4 fw-bold text-primary">
+                        {{ total_recipients }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        {% if user.is_authenticated %}
+            <a href="{% url 'mailing:mailings' %}"
+               class="btn btn-primary btn-lg">
+                Перейти к рассылкам
+            </a>
+        {% else %}
+            <a href="{% url 'users:login' %}"
+               class="btn btn-primary btn-lg">
+                Войти в систему
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

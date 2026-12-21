@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}Статистика рассылок{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Статистика рассылок</h1>
+
+        <a href="{% url 'mailing:mailings' %}"
+           class="btn btn-secondary">
+            К списку рассылок
+        </a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Успешные попытки
+                    </h5>
+                    <p class="display-4 fw-bold text-success">
+                        {{ successful_attempts }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Неуспешные попытки
+                    </h5>
+                    <p class="display-4 fw-bold text-danger">
+                        {{ failed_attempts }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-muted">
+                        Успешно отправлено писем
+                    </h5>
+                    <p class="display-4 fw-bold text-primary">
+                        {{ sent_messages }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-3">Статистика по рассылкам</h2>
+
+    {% if mailing_statistics %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>№</th>
+                        <th>Тема сообщения</th>
+                        <th>Успешные попытки</th>
+                        <th>Неуспешные попытки</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for mailing in mailing_statistics %}
+                        <tr>
+                            <td>{{ mailing.pk }}</td>
+                            <td>{{ mailing.message.subject }}</td>
+                            <td class="text-success">
+                                {{ mailing.successful_count }}
+                            </td>
+                            <td class="text-danger">
+                                {{ mailing.failed_count }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">
+            У вас пока нет рассылок для отображения статистики.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}
