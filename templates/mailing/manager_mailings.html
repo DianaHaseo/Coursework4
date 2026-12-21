@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Управление рассылками{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Управление рассылками</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if mailings %}
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Владелец</th>
+                        <th>Тема сообщения</th>
+                        <th>Начало</th>
+                        <th>Окончание</th>
+                        <th>Статус</th>
+                        <th>Активность</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mailing in mailings %}
+                        <tr>
+                            <td>{{ mailing.pk }}</td>
+                            <td>{{ mailing.owner.email }}</td>
+                            <td>{{ mailing.message.subject }}</td>
+                            <td>{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+                            <td>{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+                            <td>{{ mailing.get_status_display }}</td>
+                            <td>
+                                {% if mailing.is_active %}
+                                    <span class="badge bg-success">Активна</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Отключена</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post"
+                                      action="{% url 'mailing:toggle_mailing_active' mailing.pk %}">
+                                    {% csrf_token %}
+
+                                    {% if mailing.is_active %}
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            Отключить
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            Включить
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            В системе пока нет рассылок.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

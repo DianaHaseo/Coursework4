@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block title %}Подтверждение регистрации{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+                <h2 class="mb-3">Проверьте почту</h2>
+
+                <p class="mb-3">
+                    Мы отправили письмо со ссылкой для подтверждения
+                    вашей электронной почты.
+                </p>
+
+                <p class="text-muted">
+                    Перейдите по ссылке из письма, чтобы активировать аккаунт.
+                </p>
+
+                <a href="{% url 'users:login' %}" class="btn btn-primary">
+                    Перейти ко входу
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
